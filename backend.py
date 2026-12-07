@@ -92,14 +92,40 @@ def player_statistics(tab):
 
 # Displaying stuff on the overview tab
 def overview():
+    # Converting league IDs to actual names - taken from GitHub where data was from
+    leagueNames = {
+        "GB1": "Premier League",
+        "IT1": "Serie A",
+        "ES1": "La Liga",
+        "L1": "Bundesliga",
+        "FR1": "Ligue 1",
+        "SA1": "Saudi Pro League",
+        "PO1": "Liga Portugal",
+        "BRA1": "Brasileirão Série A",
+        "RU1": "Russian Premier League",
+        "TR1": "Süper Lig"
+    }
+    # Selecting the top 10 leagues & changing default name
+    top10 = leagueTransfers.head(10).copy()
+    top10["domestic_competition_id"] = top10["domestic_competition_id"].replace(leagueNames)
+
     return html.Div([
         html.H2("Dataset Overview"),
         html.H4(f"Total Players: {len(players):,}"),
         html.H4(f"Total Clubs: {len(clubs):,}"),
         html.H4(f"Total Appearances: {len(appearances):,}"),
         html.H4(f"Total Transfers: {len(transfers):,}"),
-        html.H4(f"Total Market Valuations: {len(valuations):,}")
-    ])
+        html.H4(f"Total Market Valuations: {len(valuations):,}"),
+        html.Hr(),
+        html.H2("Top 10 Highest-Spending Leagues"),
+        html.Ol([html.Li(f"{row['domestic_competition_id']}: €{row['transfer_fee']:,.0f}")
+                 for index, row in top10.iterrows()], style={
+            "fontSize": "22px",
+            "lineHeight": "2",
+            "listStylePosition": "inside",
+            "paddingLeft": "0"
+        })
+    ], style={"textAlign": "center"})
 
 # Displaying the transfer statistics in the tab
 def transfer_statistics(tab):

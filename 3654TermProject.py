@@ -2,7 +2,7 @@ import dash
 from dash import html, dcc
 from dash.dependencies import Input, Output, State
 import dash_bootstrap_components as dbc
-from backend import player_statistics # Using Sid's Backend.py code - added by Sid
+from backend import player_statistics, overview, transfer_statistics, market_statistics # Using Sid's Backend.py code - added by Sid
 
 df = "https://github.com/dcaribou/transfermarkt-datasets"
 
@@ -122,7 +122,7 @@ app.layout = dbc.Container([
 def display_tab(tab):
 
     if tab == "overview":
-        return
+        return overview() # added overview tab display
 
     elif tab == "players":
         return html.Div([
@@ -268,18 +268,6 @@ def display_tab(tab):
                 ]
             ),
 
-            html.Label("Search for Player", style={"color": "white"}),
-
-            dcc.Input(
-                placeholder="Search for Player",
-                type="text",
-                style={
-                    "backgroundColor": "lightgrey",
-                    "padding": "5px",
-                    "fontFamily": "Oxanium"
-                }
-            ),
-
             html.Div(
                 id="market-content",
                 style={"padding": "20px"}
@@ -292,7 +280,23 @@ def display_tab(tab):
     Input("player-tabs", "value")
 )
 def display_player_tab(tab):
-    return player_statistics(tab) # Switched to the player_statistics function tab
+    return player_statistics(tab)
+
+# Transfer Statistics callback - added by Sid
+@app.callback(
+    Output("transfer-content", "children"),
+    Input("transfer-tabs", "value")
+)
+def display_transfer_tab(tab):
+    return transfer_statistics(tab)
+
+# Historical Markets callback
+@app.callback(
+    Output("market-content", "children"),
+    Input("market-tabs", "value")
+)
+def display_market_tab(tab):
+    return market_statistics(tab)
 
 if __name__ == "__main__":
     app.run(debug=True)

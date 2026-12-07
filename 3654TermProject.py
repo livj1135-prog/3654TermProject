@@ -2,6 +2,7 @@ import dash
 from dash import html, dcc
 from dash.dependencies import Input, Output, State
 import dash_bootstrap_components as dbc
+from backend import player_statistics # Using Sid's Backend.py code - added by Sid
 
 df = "https://github.com/dcaribou/transfermarkt-datasets"
 
@@ -12,6 +13,10 @@ app = dash.Dash(
         "https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700&display=swap"
     ]
 )
+
+# Component callback when switching tabs so it doesn't reset
+app.config.suppress_callback_exceptions = True # added by Sid 
+
 app.layout = dbc.Container([
     html.H1(
         "World Soccer Statistics and Transfer Analytics",
@@ -299,13 +304,7 @@ def display_tab(tab):
     Input("player-tabs", "value")
 )
 def display_player_tab(tab):
-
-    if tab == "league":
-        return
-
-    elif tab == "team":
-        return
-
+    return player_statistics(tab) # Switched to the player_statistics function tab
 
 if __name__ == "__main__":
     app.run(debug=True)

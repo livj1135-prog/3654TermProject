@@ -168,18 +168,6 @@ def display_tab(tab):
                 ]
             ),
 
-            html.Label("Search for Player", style={"color": "white"}),
-
-            dcc.Input(
-                placeholder="Search for Player",
-                type="text",
-                style={
-                    "backgroundColor": "lightgrey",
-                    "padding": "5px",
-                    "fontFamily": "Oxanium"
-                }
-            ),
-
             html.Div(
                 id="player-content",
                 style={"padding": "20px"}

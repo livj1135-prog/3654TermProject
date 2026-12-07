@@ -4,19 +4,12 @@ from dash import html, dcc
 from dash.dependencies import Input, Output
 import dash_bootstrap_components as dbc
 
-## Loading the datasets
-# appearances = pd.read_csv("appearances.csv")
-# clubs = pd.read_csv("clubs.csv")
-# valuations = pd.read_csv("player_valuations.csv")
-# players = pd.read_csv("players.csv")
-# transfers = pd.read_csv("transfers.csv")
-
 # Loading the datasets
-appearances = pd.read_csv(r"D:\A Virginia Tech\1 Classes\Year 3 Sem 1\Data Visualization 3654\Group Proj\CSV Files\appearances.csv")
-clubs = pd.read_csv(r"D:\A Virginia Tech\1 Classes\Year 3 Sem 1\Data Visualization 3654\Group Proj\CSV Files\clubs.csv")
-valuations = pd.read_csv(r"D:\A Virginia Tech\1 Classes\Year 3 Sem 1\Data Visualization 3654\Group Proj\CSV Files\player_valuations.csv")
-players = pd.read_csv(r"D:\A Virginia Tech\1 Classes\Year 3 Sem 1\Data Visualization 3654\Group Proj\CSV Files\players.csv")
-transfers = pd.read_csv(r"D:\A Virginia Tech\1 Classes\Year 3 Sem 1\Data Visualization 3654\Group Proj\CSV Files\transfers.csv")
+appearances = pd.read_csv("data/appearances.csv")
+clubs = pd.read_csv("data/clubs.csv")
+valuations = pd.read_csv("data/player_valuations.csv")
+players = pd.read_csv("data/players.csv")
+transfers = pd.read_csv("data/transfers.csv")
 
 # Adding club names to appearances
 appearances = appearances.merge(

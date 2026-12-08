@@ -124,6 +124,23 @@ app.layout = dbc.Container([
                     "fontFamily": "Oxanium",
                     "fontSize": "20px"
                 }
+            ),
+            dbc.Tab(
+                label="Statistical Analysis",
+                tab_id="analysis",
+                style={
+                    "backgroundColor": "lightgrey",
+                    "color": "#123456",
+                    "fontFamily": "Oxanium",
+                    "fontSize": "20px"
+                },
+                active_tab_style={
+                    "backgroundColor": "white",
+                    "color": "#123456",
+                    "fontWeight": "bold",
+                    "fontFamily": "Oxanium",
+                    "fontSize": "20px"
+                }
             )
         ]
     ),
@@ -153,6 +170,59 @@ def display_tab(tab):
     if tab == "overview":
         return overview()  # added overview tab display
 
+    elif tab == "analysis":
+        return html.Div([
+            html.H2("Statistical Analysis"),
+
+            dbc.Row([
+                dbc.Col([
+                    html.H4("Correlation Analysis"),
+                    html.Img(
+                        src=app.get_asset_url("correlation.png"),
+                        style={"width": "100%"}
+                    )
+                ], width=6),
+
+                dbc.Col([
+                    html.H4("Principal Component Analysis"),
+                    html.Img(
+                        src=app.get_asset_url("pca.png"),
+                        style={"width": "100%"}
+                    )
+                ], width=6)
+            ]),
+            html.Hr(),
+            dbc.Row([
+                dbc.Col([
+                    html.H4("K-means Clustering"),
+                    html.Img(
+                        src=app.get_asset_url("clustering.png"),
+                        style={"width": "100%"}
+                    )
+                ], width=6),
+
+                dbc.Col([
+                    html.H4("LDA Classification"),
+                    html.Img(
+                        src=app.get_asset_url("lda.png"),
+                        style={"width": "100%"}
+                    )
+                ], width=6)
+            ]),
+
+            html.Hr(),
+
+            dbc.Row([
+                dbc.Col([
+                    html.H4("Linear Regression"),
+                    html.Img(
+                        src=app.get_asset_url("regression.png"),
+                        style={"width": "100%"}
+                    )
+                ], width=6)
+            ], justify="center")
+
+        ], style={"textAlign": "center"})
     elif tab == "evaluations":
         return html.Div([
             html.H2("Player Evaluations"),

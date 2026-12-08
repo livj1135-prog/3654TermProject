@@ -2,7 +2,7 @@ import dash
 from dash import html, dcc
 from dash.dependencies import Input, Output, State
 import dash_bootstrap_components as dbc
-from backend import player_statistics, overview, transfer_statistics, market_statistics, leagueTransfers # Using Sid's Backend.py code - added by Sid
+from backend import player_statistics, overview, transfer_statistics, market_statistics, leagueTransfers, player_evaluations # Using Sid's Backend.py code - added by Sid
 
 df = "https://github.com/dcaribou/transfermarkt-datasets"
 
@@ -105,6 +105,23 @@ app.layout = dbc.Container([
                     "fontFamily": "Oxanium",
                     "fontSize": "20px"
                 }
+            ),
+            dbc.Tab(
+                label="Player Evaluations",
+                tab_id="evaluations",
+                style={
+                    "backgroundColor": "lightgrey",
+                    "color": "#123456",
+                    "fontFamily": "Oxanium",
+                    "fontSize": "20px"
+                },
+                active_tab_style={
+                    "backgroundColor": "white",
+                    "color": "#123456",
+                    "fontWeight": "bold",
+                    "fontFamily": "Oxanium",
+                    "fontSize": "20px"
+                }
             )
         ]
     ),
@@ -134,7 +151,28 @@ def display_tab(tab):
 
     if tab == "overview":
         return overview() # added overview tab display
+        
+    elif tab == "evaluations":
+        return html.Div([
+            html.H2("Player Evaluations"),
+            html.H5("Select Performance Statistic"),
 
+            dbc.Select(
+                id="evaluation-stat",
+                options=[
+                    {"label": "Goals", "value": "goals"},
+                    {"label": "Assists", "value": "assists"},
+                    {"label": "Minutes Played", "value": "minutes_played"}
+                ],
+                value="goals"
+            ),
+
+            html.Div(
+                id="evaluation-content",
+                style={"padding": "20px"}
+            )
+        ])
+        
     elif tab == "players":
         return html.Div([
             dcc.Tabs(
@@ -324,5 +362,14 @@ def update_league_spending(league):
     fee = data.iloc[0]["transfer_fee"]
 
     return f"{league}: €{fee:,.0f}"
+
+# Player Evaluations callback
+@app.callback(
+    Output("evaluation-content", "children"),
+    Input("evaluation-stat", "value")
+)
+def display_evaluations(stat):
+    return player_evaluations(stat)
+
 if __name__ == "__main__":
     app.run(debug=True)

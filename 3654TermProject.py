@@ -2,7 +2,8 @@ import dash
 from dash import html, dcc
 from dash.dependencies import Input, Output, State
 import dash_bootstrap_components as dbc
-from backend import player_statistics, overview, transfer_statistics, market_statistics, leagueTransfers, player_evaluations # Using Sid's Backend.py code - added by Sid
+from backend import player_statistics, overview, transfer_statistics, market_statistics, leagueTransfers, \
+    player_evaluations  # Using Sid's Backend.py code - added by Sid
 
 df = "https://github.com/dcaribou/transfermarkt-datasets"
 
@@ -16,7 +17,7 @@ app = dash.Dash(
 server = app.server
 
 # Component callback when switching tabs so it doesn't reset
-app.config.suppress_callback_exceptions = True # added by Sid 
+app.config.suppress_callback_exceptions = True  # added by Sid
 
 app.layout = dbc.Container([
     html.H1(
@@ -149,10 +150,9 @@ app.layout = dbc.Container([
     Input("tabs", "active_tab")
 )
 def display_tab(tab):
-
     if tab == "overview":
-        return overview() # added overview tab display
-        
+        return overview()  # added overview tab display
+
     elif tab == "evaluations":
         return html.Div([
             html.H2("Player Evaluations"),
@@ -166,15 +166,15 @@ def display_tab(tab):
                     {"label": "Minutes Played", "value": "minutes_played"}
                 ],
                 value="goals",
-        ),
+            ),
 
             dcc.Slider(
-                id = "evaluation-slider",
+                id="evaluation-slider",
                 min=10,
-                max = 10000,
+                max=10000,
                 step=10,
                 value=100,
-                marks={i: str(i) for i in range(10, 10000, 10)}
+                marks={i: {"label": str(i), "style": {"color": "white"}} for i in range(10, 10000, 1000)}
             ),
 
             html.Div(
@@ -182,7 +182,7 @@ def display_tab(tab):
                 style={"padding": "20px"}
             )
         ])
-        
+
     elif tab == "players":
         return html.Div([
             dcc.Tabs(
@@ -286,8 +286,8 @@ def display_tab(tab):
     elif tab == "markets":
         return html.Div([
             dcc.Tabs(
-                id ="market-tabs",
-                value ="league",
+                id="market-tabs",
+                value="league",
                 children=[
                     dcc.Tab(
                         label="League View",
@@ -341,6 +341,7 @@ def display_tab(tab):
 def display_player_tab(tab):
     return player_statistics(tab)
 
+
 # Transfer Statistics callback - added by Sid
 @app.callback(
     Output("transfer-content", "children"),
@@ -348,6 +349,7 @@ def display_player_tab(tab):
 )
 def display_transfer_tab(tab):
     return transfer_statistics(tab)
+
 
 # Historical Markets callback
 @app.callback(
@@ -357,6 +359,7 @@ def display_transfer_tab(tab):
 def display_market_tab(tab):
     return market_statistics(tab)
 
+
 # League spending callback
 @app.callback(
     Output("selected-league-spending", "children"),
@@ -365,21 +368,23 @@ def display_market_tab(tab):
 def update_league_spending(league):
     if league is None:
         return "Select a league to see its spending"
-    data = leagueTransfers[ leagueTransfers["domestic_competition_id"] == league
-    ]
+    data = leagueTransfers[leagueTransfers["domestic_competition_id"] == league
+                           ]
     if data.empty:
         return "No data"
     fee = data.iloc[0]["transfer_fee"]
 
     return f"{league}: €{fee:,.0f}"
 
+
 # Player Evaluations callback
 @app.callback(
     Output("evaluation-content", "children"),
     Input("evaluation-stat", "value"),
     Input("evaluation-slider", "value"))
-def display_evaluations(stat,top_x):
+def display_evaluations(stat, top_x):
     return player_evaluations(stat, top_x)
+
 
 if __name__ == "__main__":
     app.run(debug=True)

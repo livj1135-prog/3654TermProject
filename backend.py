@@ -53,6 +53,17 @@ teamTransfers = transfers.groupby("to_club_name")["transfer_fee"].sum(min_count=
 leagueMarkets = valuations.groupby(["year", "player_club_domestic_competition_id"])["market_value_in_eur"].mean().reset_index()
 teamMarkets = valuations.groupby(["year", "current_club_name"])["market_value_in_eur"].mean().reset_index()
 
+# Calculating total statistics for all players
+playerValues = appearances.groupby("player_id")[["goals", "assists", "minutes_played"]].sum(min_count=1).reset_index()
+
+# Adding player names, market values, club info, league info.
+playerValues = playerValues.merge(players[["player_id", "name", "market_value_in_eur","current_club_id"]],on="player_id")
+playerValues = playerValues.merge(clubs[["club_id", "name", "domestic_competition_id"]],left_on="current_club_id",right_on="club_id")
+
+# Changing axes titles and getting rid of NA values
+playerValues = playerValues.rename(columns={"name_x": "player","name_y": "club"})
+playerValues = playerValues.dropna(subset=["market_value_in_eur"])
+
 # Selecting the top 10 leagues and getting their market data
 topLeagues = valuations["player_club_domestic_competition_id"].value_counts().head(10).index
 topTeams = valuations["current_club_name"].value_counts().head(10).index
@@ -196,6 +207,28 @@ def market_statistics(tab):
             "year": "Year",
             "market_value_in_eur": "Average Market Value (€)"
         },
+        template="plotly_dark"
+    )
+    return dcc.Graph(figure=fig)
+
+# Displaying player evaluations
+def player_evaluations(stat):
+    # Selecting the top 100 players for goals, assists, and minutes played
+    data = playerValues.sort_values(stat, ascending=False).head(100)
+    fig = px.scatter(
+        data,
+        x=stat,
+        y="market_value_in_eur",
+        hover_name="player",
+        hover_data=["club", "domestic_competition_id"],
+        title=f"Top 100 Players: {stat.replace('_', ' ').title()} vs Market Value",
+        labels={
+            "goals": "Total Goals",
+            "assists": "Total Assists",
+            "minutes_played": "Total Minutes Played",
+            "market_value_in_eur": "Market Value (€)"
+        },
+        opacity=0.7,
         template="plotly_dark"
     )
     return dcc.Graph(figure=fig)

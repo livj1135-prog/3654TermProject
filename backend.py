@@ -142,17 +142,19 @@ def overview():
                 dbc.CardHeader("Total Appearances"),
                 dbc.CardBody(html.H4(f"{len(appearances):,}"))
             ]), width=4),
+            ]),
+     dbc.Row([
         dbc.Col(
             dbc.Card([
                 dbc.CardHeader("Total Transfers"),
                 dbc.CardBody(html.H4(f"{len(transfers):,}"))
-            ]), width=4),
+            ]), width=4,),
         dbc.Col(
             dbc.Card([
                 dbc.CardHeader("Total Market Valuations"),
                 dbc.CardBody(html.H4(f"{len(valuations):,}"))
-            ]), width=4),
-            ]),
+            ]), width=4,),
+            ],justify="center"),
         dbc.Select(
             id="league_select",
             options=league_options,
@@ -212,16 +214,16 @@ def market_statistics(tab):
     return dcc.Graph(figure=fig)
 
 # Displaying player evaluations
-def player_evaluations(stat):
-    # Selecting the top 100 players for goals, assists, and minutes played
-    data = playerValues.sort_values(stat, ascending=False).head(100)
+def player_evaluations(stat, top_x):
+    # Selecting the top x players based on slider for goals, assists, and minutes played
+    data = playerValues.sort_values(stat, ascending=False).head(top_x)
     fig = px.scatter(
         data,
         x=stat,
         y="market_value_in_eur",
         hover_name="player",
         hover_data=["club", "domestic_competition_id"],
-        title=f"Top 100 Players: {stat.replace('_', ' ').title()} vs Market Value",
+        title=f"Top {top_x} Players: {stat.replace('_', ' ').title()} vs Market Value",
         labels={
             "goals": "Total Goals",
             "assists": "Total Assists",

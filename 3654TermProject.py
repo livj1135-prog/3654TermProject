@@ -13,6 +13,7 @@ app = dash.Dash(
         "https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700&display=swap"
     ]
 )
+server = app.server
 
 # Component callback when switching tabs so it doesn't reset
 app.config.suppress_callback_exceptions = True # added by Sid 
@@ -164,7 +165,16 @@ def display_tab(tab):
                     {"label": "Assists", "value": "assists"},
                     {"label": "Minutes Played", "value": "minutes_played"}
                 ],
-                value="goals"
+                value="goals",
+        ),
+
+            dcc.Slider(
+                id = "evaluation-slider",
+                min=10,
+                max = 10000,
+                step=10,
+                value=100,
+                marks={i: str(i) for i in range(10, 10000, 10)}
             ),
 
             html.Div(
@@ -366,10 +376,10 @@ def update_league_spending(league):
 # Player Evaluations callback
 @app.callback(
     Output("evaluation-content", "children"),
-    Input("evaluation-stat", "value")
-)
-def display_evaluations(stat):
-    return player_evaluations(stat)
+    Input("evaluation-stat", "value"),
+    Input("evaluation-slider", "value"))
+def display_evaluations(stat,top_x):
+    return player_evaluations(stat, top_x)
 
 if __name__ == "__main__":
     app.run(debug=True)

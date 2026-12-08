@@ -2,7 +2,7 @@ import dash
 from dash import html, dcc
 from dash.dependencies import Input, Output, State
 import dash_bootstrap_components as dbc
-from backend import player_statistics, overview, transfer_statistics, market_statistics # Using Sid's Backend.py code - added by Sid
+from backend import player_statistics, overview, transfer_statistics, market_statistics, leagueTransfers # Using Sid's Backend.py code - added by Sid
 
 df = "https://github.com/dcaribou/transfermarkt-datasets"
 
@@ -24,75 +24,86 @@ app.layout = dbc.Container([
             "textAlign": "center",
             "color": "white",
             "padding": "25px",
+            "fontSize": "50px",
             "fontFamily": "Oxanium"
         }
     ),
 
-    dcc.Tabs(
+    dbc.Tabs(
         id="tabs",
-        value="overview",
+        active_tab="overview",
+        class_name="justify-content-center",
         children=[
-            dcc.Tab(
+            dbc.Tab(
                 label="Overview",
-                value="overview",
+                tab_id="overview",
                 style={
                     "backgroundColor": "lightgrey",
                     "color": "#123456",
-                    "fontFamily": "Oxanium"
+                    "fontFamily": "Oxanium",
+                    "fontSize": "20px"
+
                 },
-                selected_style={
+                active_tab_style={
                     "backgroundColor": "white",
                     "color": "#123456",
                     "fontWeight": "bold",
-                    "fontFamily": "Oxanium"
+                    "fontFamily": "Oxanium",
+                    "fontSize": "20px"
                 }
             ),
 
-            dcc.Tab(
+            dbc.Tab(
                 label="Player Statistics",
-                value="players",
+                tab_id="players",
                 style={
                     "backgroundColor": "lightgrey",
                     "color": "#123456",
-                    "fontFamily": "Oxanium"
+                    "fontFamily": "Oxanium",
+                    "fontSize": "20px"
                 },
-                selected_style={
+                active_tab_style={
                     "backgroundColor": "white",
                     "color": "#123456",
                     "fontWeight": "bold",
-                    "fontFamily": "Oxanium"
+                    "fontFamily": "Oxanium",
+                    "fontSize": "20px"
                 }
             ),
 
-            dcc.Tab(
+            dbc.Tab(
                 label="Transfers",
-                value="transfers",
+                tab_id="transfers",
                 style={
                     "backgroundColor": "lightgrey",
                     "color": "#123456",
-                    "fontFamily": "Oxanium"
+                    "fontFamily": "Oxanium",
+                    "fontSize": "20px"
                 },
-                selected_style={
+                active_tab_style={
                     "backgroundColor": "white",
                     "color": "#123456",
                     "fontWeight": "bold",
-                    "fontFamily": "Oxanium"
+                    "fontFamily": "Oxanium",
+                    "fontSize": "20px"
                 }
             ),
 
-            dcc.Tab(
+            dbc.Tab(
                 label="Historical Markets",
-                value="markets",
+                tab_id="markets",
                 style={
                     "backgroundColor": "lightgrey",
                     "color": "#123456",
-                    "fontFamily": "Oxanium"
+                    "fontFamily": "Oxanium",
+                    "fontSize": "20px"
                 },
-                selected_style={
+                active_tab_style={
                     "backgroundColor": "white",
                     "color": "#123456",
                     "fontWeight": "bold",
-                    "fontFamily": "Oxanium"
+                    "fontFamily": "Oxanium",
+                    "fontSize": "20px"
                 }
             )
         ]
@@ -117,7 +128,7 @@ app.layout = dbc.Container([
 
 @app.callback(
     Output("tab-content", "children"),
-    Input("tabs", "value")
+    Input("tabs", "active_tab")
 )
 def display_tab(tab):
 
@@ -227,8 +238,8 @@ def display_tab(tab):
     elif tab == "markets":
         return html.Div([
             dcc.Tabs(
-                id="market-tabs",
-                value="league",
+                id ="market-tabs",
+                value ="league",
                 children=[
                     dcc.Tab(
                         label="League View",
@@ -298,5 +309,20 @@ def display_transfer_tab(tab):
 def display_market_tab(tab):
     return market_statistics(tab)
 
+# League spending callback
+@app.callback(
+    Output("selected-league-spending", "children"),
+    Input("league_select", "value")
+)
+def update_league_spending(league):
+    if league is None:
+        return "Select a league to see its spending"
+    data = leagueTransfers[ leagueTransfers["domestic_competition_id"] == league
+    ]
+    if data.empty:
+        return "No data"
+    fee = data.iloc[0]["transfer_fee"]
+
+    return f"{league}: €{fee:,.0f}"
 if __name__ == "__main__":
     app.run(debug=True)

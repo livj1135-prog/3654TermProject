@@ -107,15 +107,47 @@ def overview():
     }
     # Selecting the top 10 leagues & changing default name
     top10 = leagueTransfers.head(10).copy()
+    league_options = [
+        {"label" : league, "value" : league}
+        for league in leagueTransfers["domestic_competition_id"].dropna().unique()
+    ]
     top10["domestic_competition_id"] = top10["domestic_competition_id"].replace(leagueNames)
 
     return html.Div([
         html.H2("Dataset Overview"),
-        html.H4(f"Total Players: {len(players):,}"),
-        html.H4(f"Total Clubs: {len(clubs):,}"),
-        html.H4(f"Total Appearances: {len(appearances):,}"),
-        html.H4(f"Total Transfers: {len(transfers):,}"),
-        html.H4(f"Total Market Valuations: {len(valuations):,}"),
+        dbc.Row([
+            dbc.Col(
+                dbc.Card([
+                    dbc.CardHeader("Total Players"),
+                    dbc.CardBody(html.H4(f"{len(players):,}"))
+                    ]), width=4),
+        dbc.Col(
+            dbc.Card([
+                dbc.CardHeader("Total Clubs"),
+                dbc.CardBody(html.H4(f"{len(clubs):,}"))
+            ]), width=4),
+        dbc.Col(
+            dbc.Card([
+                dbc.CardHeader("Total Appearances"),
+                dbc.CardBody(html.H4(f"{len(appearances):,}"))
+            ]), width=4),
+        dbc.Col(
+            dbc.Card([
+                dbc.CardHeader("Total Transfers"),
+                dbc.CardBody(html.H4(f"{len(transfers):,}"))
+            ]), width=4),
+        dbc.Col(
+            dbc.Card([
+                dbc.CardHeader("Total Market Valuations"),
+                dbc.CardBody(html.H4(f"{len(valuations):,}"))
+            ]), width=4),
+            ]),
+        dbc.Select(
+            id="league_select",
+            options=league_options,
+            placeholder="Select League",
+        ),
+        html.Div(id="selected-league-spending"),
         html.Hr(),
         html.H2("Top 10 Highest-Spending Leagues"),
         html.Ol([html.Li(f"{row['domestic_competition_id']}: €{row['transfer_fee']:,.0f}")
@@ -124,7 +156,7 @@ def overview():
             "lineHeight": "2",
             "listStylePosition": "inside",
             "paddingLeft": "0"
-        })
+        }),
     ], style={"textAlign": "center"})
 
 # Displaying the transfer statistics in the tab

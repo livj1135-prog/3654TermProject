@@ -16,7 +16,14 @@ Project Folder/
         players.csv
         transfers.csv
     assets/
-        All PNG graphs
+        correlation.png
+        pca.png
+        clustering.png
+        lda.png
+        regression.png
+        svd.png
+        outliers.png
+        hypothesis.png
 ```
 
 ## Running the Application

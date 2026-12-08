@@ -12,6 +12,8 @@ from sklearn.linear_model import LinearRegression
 
 from backend import appearances, players, valuations
 
+
+
 # 2024 Player appearances
 dates = pd.to_datetime(appearances["date"])
 data = appearances[dates.dt.year == 2024]
@@ -75,7 +77,7 @@ plt.title("Relationship Between Player Performance and Market Value")
 plt.xticks(rotation=35, ha="right")
 plt.yticks(rotation=0)
 plt.tight_layout()
-plt.savefig("correlation.png")
+plt.savefig("assets/correlation.png")
 plt.show()
 
 ########################################################################################################################
@@ -108,7 +110,7 @@ plt.xticks(components,["PC1", "PC2", "PC3", "PC4", "PC5"])
 plt.ylim(0, 110)
 plt.legend()
 plt.tight_layout()
-plt.savefig("pca.png")
+plt.savefig("assets/pca.png")
 plt.show()
 
 ########################################################################################################################
@@ -142,7 +144,7 @@ plt.ylabel("Assists per 90 Minutes")
 plt.title("Player Offensive Performance Profiles (K-means, K=3)")
 plt.legend(title="Player Profiles")
 plt.tight_layout()
-plt.savefig("clustering.png")
+plt.savefig("assets/clustering.png")
 plt.show()
 
 
@@ -177,7 +179,7 @@ plt.xlabel("Predicted Position")
 plt.ylabel("Actual Position")
 plt.title(f"LDA Position Classification ({accuracy:.2%})")
 plt.tight_layout()
-plt.savefig("lda.png")
+plt.savefig("assets/lda.png")
 plt.show()
 
 print("LDA Accuracy:", accuracy)
@@ -220,7 +222,7 @@ plt.ylabel("Log Market Value")
 plt.title(f"Goals vs. Market Value (R² = {r2:.3f})")
 plt.legend()
 plt.tight_layout()
-plt.savefig("regression.png")
+plt.savefig("assets/regression.png")
 plt.show()
 
 print("R-squared:", r2)

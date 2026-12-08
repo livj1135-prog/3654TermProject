@@ -36,6 +36,6 @@ Open the project folder in PyCharm and run the Python files in the following ord
 
 Once the frontend is running, open the following link in your browser:
 
-http://127.0.0.1:8050/
+## INSERT WORKING GCP DOCKER LINK HERE
 
 Make sure the working directory is set to the project folder when running all three files. If the graphs are already in the `assets` folder, you can skip Step 2.

@@ -170,65 +170,65 @@ def display_tab(tab):
     if tab == "overview":
         return overview()  # added overview tab display
 
-elif tab == "analysis":
-    return html.Div([
-        html.H2("Statistical Analysis"),
+    elif tab == "analysis":
+        return html.Div([
+            html.H2("Statistical Analysis"),
 
-        dbc.Row([
-            dbc.Col([
-                html.H4("Correlation Analysis"),
-                html.Img(src=app.get_asset_url("correlation.png"), style={"width": "100%"})
-            ], width=6),
+            dbc.Row([
+                dbc.Col([
+                    html.H4("Correlation Analysis"),
+                    html.Img(src=app.get_asset_url("correlation.png"), style={"width": "100%"})
+                ], width=6),
 
-            dbc.Col([
-                html.H4("Principal Component Analysis"),
-                html.Img(src=app.get_asset_url("pca.png"), style={"width": "100%"})
-            ], width=6)
-        ]),
+                dbc.Col([
+                    html.H4("Principal Component Analysis"),
+                    html.Img(src=app.get_asset_url("pca.png"), style={"width": "100%"})
+                ], width=6)
+            ]),
 
-        html.Hr(),
+            html.Hr(),
 
-        dbc.Row([
-            dbc.Col([
-                html.H4("K-means Clustering"),
-                html.Img(src=app.get_asset_url("clustering.png"), style={"width": "100%"})
-            ], width=6),
+            dbc.Row([
+                dbc.Col([
+                    html.H4("K-means Clustering"),
+                    html.Img(src=app.get_asset_url("clustering.png"), style={"width": "100%"})
+                ], width=6),
 
-            dbc.Col([
-                html.H4("LDA Classification"),
-                html.Img(src=app.get_asset_url("lda.png"), style={"width": "100%"})
-            ], width=6)
-        ]),
+                dbc.Col([
+                    html.H4("LDA Classification"),
+                    html.Img(src=app.get_asset_url("lda.png"), style={"width": "100%"})
+                ], width=6)
+            ]),
 
-        html.Hr(),
+            html.Hr(),
 
-        dbc.Row([
-            dbc.Col([
-                html.H4("Linear Regression"),
-                html.Img(src=app.get_asset_url("regression.png"), style={"width": "100%"})
-            ], width=6),
+            dbc.Row([
+                dbc.Col([
+                    html.H4("Linear Regression"),
+                    html.Img(src=app.get_asset_url("regression.png"), style={"width": "100%"})
+                ], width=6),
 
-            dbc.Col([
-                html.H4("Singular Value Decomposition"),
-                html.Img(src=app.get_asset_url("svd.png"), style={"width": "100%"})
-            ], width=6)
-        ]),
+                dbc.Col([
+                    html.H4("Singular Value Decomposition"),
+                    html.Img(src=app.get_asset_url("svd.png"), style={"width": "100%"})
+                ], width=6)
+            ]),
 
-        html.Hr(),
+            html.Hr(),
 
-        dbc.Row([
-            dbc.Col([
-                html.H4("Outlier Detection and Removal"),
-                html.Img(src=app.get_asset_url("outliers.png"), style={"width": "100%"})
-            ], width=6),
+            dbc.Row([
+                dbc.Col([
+                    html.H4("Outlier Detection and Removal"),
+                    html.Img(src=app.get_asset_url("outliers.png"), style={"width": "100%"})
+                ], width=6),
 
-            dbc.Col([
-                html.H4("Hypothesis Testing"),
-                html.Img(src=app.get_asset_url("hypothesis.png"), style={"width": "100%"})
-            ], width=6)
-        ])
+                dbc.Col([
+                    html.H4("Hypothesis Testing"),
+                    html.Img(src=app.get_asset_url("hypothesis.png"), style={"width": "100%"})
+                ], width=6)
+            ])
 
-    ], style={"textAlign": "center"})
+        ], style={"textAlign": "center"})
     elif tab == "evaluations":
         return html.Div([
             html.H2("Player Evaluations"),

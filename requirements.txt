@@ -3,3 +3,9 @@ dash-bootstrap-components
 pandas
 plotly
 gunicorn
+numpy
+matplotlib
+seaborn
+scipy
+scikit-learn
+statsmodels

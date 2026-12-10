@@ -36,4 +36,4 @@ Open the project folder in PyCharm and run the Python files in the following ord
 
 Once the frontend is running, open the following link in your browser:
 
-## INSERT WORKING GCP DOCKER LINK HERE
+## https://soccer-dashboard-549531872327.us-central1.run.app/
